@@ -1,0 +1,23 @@
+{
+  "name": "RPG-Discord-Bot",
+  "version": "0.0.1",
+  "description": "",
+  "main": "./dist/bot.js",
+  "type": "module",
+  "scripts": {
+    "build": "npx tsc",
+    "start": "node ."
+  },
+  "keywords": [],
+  "author": "Clem",
+  "license": "ISC",
+  "packageManager": "pnpm@10.30.3",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  }
+}
