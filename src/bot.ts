@@ -7,7 +7,7 @@ dotenv.config({quiet:true});
 
 const token = process.env.TOKEN;
 
-const client = new Client({intents:[GatewayIntentBits.Guilds]});
+const client:Client = new Client({intents:[GatewayIntentBits.Guilds]});
 
 client.on(Events.ClientReady,()=>{
     console.log(`${client.user?.username} is active`);
@@ -22,7 +22,8 @@ connectToMongoDB();
 
 client.login(token);
 
-process.on("SIGINT",async ()=>{
+process.once("SIGINT",async ()=>{
     console.log("Closing mongodb connection");
     await disconnectFromMongoDB();
+    process.exit(0);
 })
