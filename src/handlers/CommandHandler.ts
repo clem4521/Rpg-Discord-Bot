@@ -1,8 +1,8 @@
 import { Client, Collection } from "discord.js";
-import { Handler } from "../utils/Handler.js";
+import { Handler } from "../types/Handler.js";
 import  path from "node:path";
 import fs from "node:fs";
-import { Command } from "../utils/Command.js";
+import { Command } from "../types/Command.js";
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 //TODO:Put it in a separate file

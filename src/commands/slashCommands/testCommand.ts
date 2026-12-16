@@ -1,5 +1,5 @@
 import { CommandInteraction } from "discord.js";
-import { Command } from "../../utils/Command.js";
+import { Command } from "../../types/Command.js";
 
 export default class TestCommand implements Command{
     name: string;

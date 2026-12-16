@@ -5,5 +5,5 @@ export interface Command{
     dev:boolean;
     disable:boolean;
 
-    execute(...agrs: any):Promise<void>;
+    execute(...agrs: unknown[]):Promise<void>;
 }
