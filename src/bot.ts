@@ -3,7 +3,6 @@ import dotenv from "dotenv";
 import { connectToMongoDB,disconnectFromMongoDB } from "./config/MongoDBConfig.js";
 import dns from "node:dns";
 import { BotReady } from "./events/BotReady.js";
-import TestCommand  from "./commands/slashCommands/testCommand.js";
 import { CommandHandler } from "./handlers/CommandHandler.js";
 import { RegisterCommands } from "./utils/RegisterCommands.js";
 
