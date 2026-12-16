@@ -1,7 +1,11 @@
-import { Client,GatewayIntentBits,Events } from "discord.js";
+import { Client,GatewayIntentBits,Events, MessageFlags } from "discord.js";
 import dotenv from "dotenv";
 import { connectToMongoDB,disconnectFromMongoDB } from "./config/MongoDBConfig.js";
 import dns from "node:dns";
+import { BotReady } from "./events/BotReady.js";
+import TestCommand  from "./commands/slashCommands/testCommand.js";
+import { CommandHandler } from "./handlers/CommandHandler.js";
+import { RegisterCommands } from "./utils/RegisterCommands.js";
 
 dotenv.config({quiet:true});
 
@@ -9,8 +13,43 @@ const token = process.env.TOKEN;
 
 const client:Client = new Client({intents:[GatewayIntentBits.Guilds]});
 
-client.on(Events.ClientReady,()=>{
-    console.log(`${client.user?.username} is active`);
+//--Utils--//
+const registerCommands = new RegisterCommands();
+
+//--Handlers--//
+const commandHandler = new CommandHandler();
+
+//--Events--//
+const botReady = new BotReady();
+
+client.once(Events.ClientReady,botReady.execute);
+
+//TODO:Put the call back function a separate file
+client.on(Events.InteractionCreate,async (interaction)=>{
+    if (!interaction.isChatInputCommand()) return;
+
+	const command = commandHandler.commands.get(interaction.commandName);
+
+	if (!command) {
+		console.error(`No command matching ${interaction.commandName} was found.`);
+		return;
+	}
+	try {
+		await command.execute(interaction);
+	} catch (error) {
+		console.error(error);
+		if (interaction.replied || interaction.deferred) {
+			await interaction.followUp({
+				content: 'There was an error while executing this command!',
+				flags: MessageFlags.Ephemeral,
+			});
+		} else {
+			await interaction.reply({
+				content: 'There was an error while executing this command!',
+				flags: MessageFlags.Ephemeral,
+			});
+		}
+	}
 });
 
 dns.setServers([
@@ -18,9 +57,17 @@ dns.setServers([
     "8.8.4.4"
 ]);
 
-connectToMongoDB();
+async function main() {
+    if (process.argv[2] === "register") {
+        await registerCommands.execute(commandHandler);
+        return;
+    }
+    await commandHandler.execute();
+    connectToMongoDB();
+    client.login(token);
+}
 
-client.login(token);
+main();
 
 process.once("SIGINT",async ()=>{
     console.log("Closing mongodb connection");

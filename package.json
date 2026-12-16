@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "build": "npx tsc",
-    "start": "node ."
+    "dev":"node dist/bot.js development",
+    "start": "node dist/bot.js production",
+    "register":"node dist/bot.js register"
   },
   "keywords": [],
   "author": "Clem",
