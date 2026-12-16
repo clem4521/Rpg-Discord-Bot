@@ -24,7 +24,7 @@ const botReady = new BotReady();
 
 client.once(Events.ClientReady,botReady.execute);
 
-//TODO:Put the call back function a separate file
+//TODO:Put the call back function in a separate file
 client.on(Events.InteractionCreate,async (interaction)=>{
     if (!interaction.isChatInputCommand()) return;
 
