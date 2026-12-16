@@ -58,7 +58,8 @@ dns.setServers([
 ]);
 
 async function main() {
-    if (process.argv[2] === "register") {
+	//TODO:Put it in a switch case
+    if (process.argv[2] === "register" || process.argv[2] === "delete" ) {
         await registerCommands.execute(commandHandler);
         return;
     }
