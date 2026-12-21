@@ -1,5 +1,8 @@
-import { APIActionRowComponent, APISelectMenuOption, APIStringSelectComponent, CommandInteraction, ComponentType, StringSelectMenuInteraction } from "discord.js";
+import { CommandInteraction, ComponentType, StringSelectMenuInteraction } from "discord.js";
 import { Command } from "../../types/Command.js";
+import { mongodb } from "../../config/MongoDBConfig.js";
+import { User } from "../../types/User.js";
+import { Classes, classesMenuAction } from "../../types/Classes.js";
 
 
 export default class StartCommand implements Command{
@@ -18,62 +21,57 @@ export default class StartCommand implements Command{
     }
 
     async execute(interaction:CommandInteraction): Promise<void> {
+        const db = await mongodb.db("test");
+        const userDB = await db.collection<User>("Users").find({userID:interaction.user.id}).toArray();
 
-        const wizardOption:APISelectMenuOption = {
-            label:"Wizard",
-            value:"wizard",
-            description:"Wiard Character"
-        };
-        const knightOption:APISelectMenuOption = {
-            label:"Knight",
-            value:"knight",
-            description:"Knight Character"
-        };
-        const archerOption:APISelectMenuOption = {
-            label:"Archer",
-            value:"archer",
-            description:"Archer Character"
-        };
-        
-
-        const selectMenu:APIStringSelectComponent = {
-            type:3,
-            custom_id:"character_menu",
-            options:[wizardOption,knightOption,archerOption]
-        }
-
-        const action:APIActionRowComponent<APIStringSelectComponent> = {
-            type:1,
-            components:[selectMenu]
+        if(userDB.length == 1){
+            await interaction.reply({content:'You already created an account',ephemeral:true});
+            return;
         }
 
         const res = await interaction.reply({
 			content: 'Choose your Character!',
-			components: [action],
+			components: [classesMenuAction],
             ephemeral:true,
             withResponse:true
 		});        
+
         const collector = res.resource?.message?.createMessageComponentCollector({
             componentType:ComponentType.StringSelect,
             time:60_000
         });
 
-        collector?.on("collect",async (interaction:StringSelectMenuInteraction)=>{
-
-            switch (interaction.values[0]) {
-                case "wizard":
-                    await interaction.update({content:'You had chosen to be a Wizard',components:[]});
+        collector?.on("collect",async (inter:StringSelectMenuInteraction)=>{
+            switch (inter.values[0]) {
+                case Classes.Wiard:
+                    await this.createNewAccount(Classes.Wiard,interaction)
+                    await inter.update({content:'You had chosen to be a Wizard',components:[]});
                     break;
-                case "knight":
-                    await interaction.update({content:'You had chosen to be a Knight',components:[]});
+                case Classes.Knight:
+                    await this.createNewAccount(Classes.Knight,interaction)
+                    await inter.update({content:'You had chosen to be a Knight',components:[]});
                     break;
-                case "archer":
-                    await interaction.update({content:'You had chosen to be a Archer',components:[]});
+                case Classes.Archer:
+                    await this.createNewAccount(Classes.Archer,interaction)
+                    await inter.update({content:'You had chosen to be a Archer',components:[]});
                     break;
                 default:
                     break;
             }
-        })
+        });
+    }
+    
+    async createNewAccount(classes:Classes,interaction:CommandInteraction){
+        const db = await mongodb.db("test");
+        const userDB = db.collection<User>("Users");
 
+        await userDB.insertOne({
+            userID:interaction.user.id,
+            class:classes,
+            health:100,
+            coins:100,
+            level:1,
+            exp:0
+        });
     }
 }
