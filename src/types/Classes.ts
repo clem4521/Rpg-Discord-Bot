@@ -7,9 +7,9 @@ export enum Classes{
 }
 
 const wizardOption:APISelectMenuOption = {
-            label:"Wizard",
-            value:"wizard",
-            description:"Wiard Character"
+    label:"Wizard",
+    value:"wizard",
+    description:"Wiard Character"
 };
 const knightOption:APISelectMenuOption = {
     label:"Knight",
