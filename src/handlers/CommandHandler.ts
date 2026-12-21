@@ -1,4 +1,4 @@
-import { Client, Collection } from "discord.js";
+import { Collection } from "discord.js";
 import { Handler } from "../types/Handler.js";
 import  path from "node:path";
 import fs from "node:fs";

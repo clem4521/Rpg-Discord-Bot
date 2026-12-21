@@ -46,7 +46,7 @@ export class RegisterCommands{
                     return;
                 }
                 const data:any = await rest.put(Routes.applicationCommands(clientId),{body:[]});
-                console.log(`All commands were deleted`);
+                console.log(`All commands were deleted \n`,data);
             } catch (error) {
                 console.error(`Failed to delete all commands.\n`,error);
             }
