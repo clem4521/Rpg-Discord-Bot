@@ -22,6 +22,14 @@ export default class ProfileCommand implements Command{
         const db = await mongodb.db("test");
         const userDB = await db.collection<User>("Users").find({userID:interaction.user.id}).toArray();
 
+        if(userDB.length === 0){
+            await interaction.reply({
+                content:'You need to create an account to use this command',
+                ephemeral:true
+            });
+            return;
+        }
+
         const classLabel:APIEmbedField = {
             name:"Class",
             value:userDB[0].class.toUpperCase()
