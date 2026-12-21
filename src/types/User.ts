@@ -1,4 +1,4 @@
-import { APIEmbed, APIEmbedField, APIEmbedImage, CommandInteraction, Interaction } from "discord.js";
+import { APIEmbed, APIEmbedField, APIEmbedImage, CommandInteraction } from "discord.js";
 import { mongodb } from "../config/MongoDBConfig.js";
 import { Classes } from "./Classes.js";
 
@@ -15,7 +15,6 @@ export interface User{
 export async function hasAnAccount(interaction:CommandInteraction):Promise<boolean>{
     const db = await mongodb.db("test");
     const userDB = await db.collection<User>("Users").find({userID:interaction.user.id}).toArray();
-
     if(userDB.length === 0){
         return false;
     }
