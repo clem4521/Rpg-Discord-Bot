@@ -59,12 +59,19 @@ export default class StartCommand implements Command{
         });
 
         collector?.on("collect",async (interaction:StringSelectMenuInteraction)=>{
-            if(interaction.values[0] === "wizard"){
-                await interaction.update({content:'You had chosen to be a Wizard',components:[]});
-            }else if(interaction.values[0] === "knight"){
-                await interaction.update({content:'You had chosen to be a Knight',components:[]});
-            }else if(interaction.values[0] === "archer"){
-                await interaction.update({content:'You had chosen to be a Archer',components:[]});
+
+            switch (interaction.values[0]) {
+                case "wizard":
+                    await interaction.update({content:'You had chosen to be a Wizard',components:[]});
+                    break;
+                case "knight":
+                    await interaction.update({content:'You had chosen to be a Knight',components:[]});
+                    break;
+                case "archer":
+                    await interaction.update({content:'You had chosen to be a Archer',components:[]});
+                    break;
+                default:
+                    break;
             }
         })
 
