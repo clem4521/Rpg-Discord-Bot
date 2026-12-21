@@ -1,7 +1,7 @@
 import { CommandInteraction, ComponentType, StringSelectMenuInteraction } from "discord.js";
 import { Command } from "../../types/Command.js";
 import { mongodb } from "../../config/MongoDBConfig.js";
-import { User } from "../../types/User.js";
+import { createNewAccount, User } from "../../types/User.js";
 import { Classes, classesMenuAction } from "../../types/Classes.js";
 
 
@@ -44,34 +44,20 @@ export default class StartCommand implements Command{
         collector?.on("collect",async (inter:StringSelectMenuInteraction)=>{
             switch (inter.values[0]) {
                 case Classes.Wiard:
-                    await this.createNewAccount(Classes.Wiard,interaction)
+                    await createNewAccount(Classes.Wiard,interaction);
                     await inter.update({content:'You had chosen to be a Wizard',components:[]});
                     break;
                 case Classes.Knight:
-                    await this.createNewAccount(Classes.Knight,interaction)
+                    await createNewAccount(Classes.Knight,interaction);
                     await inter.update({content:'You had chosen to be a Knight',components:[]});
                     break;
                 case Classes.Archer:
-                    await this.createNewAccount(Classes.Archer,interaction)
+                    await createNewAccount(Classes.Archer,interaction);
                     await inter.update({content:'You had chosen to be a Archer',components:[]});
                     break;
                 default:
                     break;
             }
-        });
-    }
-    
-    async createNewAccount(classes:Classes,interaction:CommandInteraction){
-        const db = await mongodb.db("test");
-        const userDB = db.collection<User>("Users");
-
-        await userDB.insertOne({
-            userID:interaction.user.id,
-            class:classes,
-            health:100,
-            coins:100,
-            level:1,
-            exp:0
         });
     }
 }
