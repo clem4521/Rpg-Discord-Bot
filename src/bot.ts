@@ -76,7 +76,6 @@ async function main() {
     client.login(token);
 }
 
-console.log(process.argv[2]);
 main();
 
 process.once("SIGINT",async ()=>{
