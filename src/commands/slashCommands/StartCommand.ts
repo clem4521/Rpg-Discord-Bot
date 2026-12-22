@@ -1,4 +1,4 @@
-import { CommandInteraction, ComponentType, StringSelectMenuInteraction } from "discord.js";
+import { CommandInteraction, ComponentType, MessageFlags, StringSelectMenuInteraction } from "discord.js";
 import { Command } from "../../types/Command.js";
 import { mongodb } from "../../config/MongoDBConfig.js";
 import { createNewAccount, Player } from "../../types/User.js";
@@ -27,14 +27,14 @@ export default class StartCommand implements Command{
         const userID = interaction.user.id;
 
         if(userDB.length == 1){
-            await interaction.reply({content:'You already created an account',ephemeral:true});
+            await interaction.reply({content:'You already created an account',flags:MessageFlags.Ephemeral});
             return;
         }
 
         const res = await interaction.reply({
 			content: 'Choose your Character!',
 			components: [classesMenuAction],
-            ephemeral:true,
+            flags:MessageFlags.Ephemeral,
             withResponse:true
 		});        
 

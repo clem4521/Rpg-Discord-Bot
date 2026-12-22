@@ -35,7 +35,7 @@ client.on(Events.InteractionCreate,async (interaction)=>{
 	}
 	try {
 		if(command.disable){
-			interaction.reply({content:'Command is disable',ephemeral:true});
+			interaction.reply({content:'Command is disable',flags:MessageFlags.Ephemeral});
 			return;
 		}
 		await command.execute(interaction);
