@@ -1,7 +1,6 @@
 import { CommandInteraction, ComponentType, MessageFlags, StringSelectMenuInteraction } from "discord.js";
 import { Command } from "../../types/Command.js";
-import { mongodb } from "../../config/MongoDBConfig.js";
-import { createNewAccount, Player } from "../../types/User.js";
+import { createNewAccount, hasAnAccount } from "../../types/User.js";
 import { Classes, classesMenuAction } from "../../types/Classes.js";
 
 
@@ -21,12 +20,9 @@ export default class StartCommand implements Command{
     }
 
     async execute(interaction:CommandInteraction): Promise<void> {
-        const db = await mongodb.db("test");
-        const userDB = await db.collection<Player>("Users").find({userID:interaction.user.id}).toArray();
-
         const userID = interaction.user.id;
 
-        if(userDB.length == 1){
+        if(await hasAnAccount(userID)){
             await interaction.reply({content:'You already created an account',flags:MessageFlags.Ephemeral});
             return;
         }
