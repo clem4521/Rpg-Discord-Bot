@@ -18,14 +18,14 @@ export default class ProfileCommand implements Command{
     }
 
     async execute(interaction:CommandInteraction): Promise<void> {
-        if(!await hasAnAccount(interaction)){
+        if(!hasAnAccount(interaction.user.id)){
             await interaction.reply({
                 content:'You need to create an account to use this command',
                 ephemeral:true
             });
             return;
         }
-        await interaction.reply({embeds:[await userEmbed(interaction)]});
+        await interaction.reply({embeds:[await userEmbed(interaction.user)]});
     }
 
 }

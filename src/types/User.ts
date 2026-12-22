@@ -1,8 +1,8 @@
-import { APIEmbed, APIEmbedField, APIEmbedImage, CommandInteraction } from "discord.js";
+import { APIEmbed, APIEmbedField, APIEmbedImage,User } from "discord.js";
 import { mongodb } from "../config/MongoDBConfig.js";
 import { Classes } from "./Classes.js";
 
-export interface User{
+export interface Player{
     userID:string,
     class:string,
     health:number,
@@ -12,21 +12,21 @@ export interface User{
 }
 
 
-export async function hasAnAccount(interaction:CommandInteraction):Promise<boolean>{
+export async function hasAnAccount(userID:string):Promise<boolean>{
     const db = await mongodb.db("test");
-    const userDB = await db.collection<User>("Users").find({userID:interaction.user.id}).toArray();
+    const userDB = await db.collection<Player>("Users").find({userID:userID}).toArray();
     if(userDB.length === 0){
         return false;
     }
     return true;
 }
 
-export async function createNewAccount(classes:Classes,interaction:CommandInteraction):Promise<void>{
+export async function createNewAccount(classes:Classes,userID:string):Promise<void>{
     const db = await mongodb.db("test");
-    const userDB = db.collection<User>("Users");
+    const userDB = db.collection<Player>("Users");
 
     await userDB.insertOne({
-        userID:interaction.user.id,
+        userID:userID,
         class:classes,
         health:100,
         coins:100,
@@ -36,9 +36,9 @@ export async function createNewAccount(classes:Classes,interaction:CommandIntera
     
 }
 
-export async function userEmbed(interaction:CommandInteraction):Promise<APIEmbed>{
+export async function userEmbed(user:User):Promise<APIEmbed>{
     const db = await mongodb.db("test");
-    const userDB = await db.collection<User>("Users").find({userID:interaction.user.id}).toArray();
+    const userDB = await db.collection<Player>("Users").find({userID:user.id}).toArray();
 
     const classLabel:APIEmbedField = {
         name:"Class",
@@ -64,15 +64,15 @@ export async function userEmbed(interaction:CommandInteraction):Promise<APIEmbed
     }
 
     const avatarURL:APIEmbedImage = {
-        url:interaction.user.displayAvatarURL()!
+        url:user.displayAvatarURL()!
     }
 
     const userEmbed:APIEmbed={
         color:1992512,
-        title:`${interaction.user.displayName} Profile`,
+        title:`${user.displayName} Profile`,
         author:{
-            name:interaction.user.displayName,
-            icon_url:interaction.user.displayAvatarURL()??undefined
+            name:user.displayName,
+            icon_url:user.displayAvatarURL()??undefined
         },
         thumbnail:avatarURL,
         fields:[classLabel,coinsLabel,healthLabel,levelLabel,expLabel]
