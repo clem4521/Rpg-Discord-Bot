@@ -8,7 +8,8 @@
     "build": "npx tsc",
     "dev":"node dist/bot.js development",
     "start": "node dist/bot.js production",
-    "register":"node dist/bot.js register",
+    "register:global":"node dist/bot.js register:global",
+    "register:dev":"node dist/bot.js register:dev",
     "delete":"node dist/bot.js delete"
   },
   "keywords": [],

@@ -61,16 +61,22 @@ dns.setServers([
 ]);
 
 async function main() {
-	//TODO:Put it in a switch case
-    if (process.argv[2] === "register" || process.argv[2] === "delete" ) {
-        await registerCommands.execute(commandHandler);
-        return;
-    }
+	switch (process.argv[2]) {
+		case "register:global":
+		case "register:dev":
+		case "delete":
+			await registerCommands.execute(commandHandler);
+			return;
+		default:
+			break;
+	}
+
     await commandHandler.execute();
     connectToMongoDB();
     client.login(token);
 }
 
+console.log(process.argv[2]);
 main();
 
 process.once("SIGINT",async ()=>{
