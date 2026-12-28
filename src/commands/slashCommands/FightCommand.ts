@@ -1,5 +1,7 @@
 import { CommandInteraction } from "discord.js";
 import { Command } from "../../types/Command.js";
+import { mongodb } from "../../config/MongoDBConfig.js";
+import { Player } from "../../types/User.js";
 
 export default class FightCommand implements Command{
     name: string;
@@ -17,7 +19,31 @@ export default class FightCommand implements Command{
     }
 
     async execute(interaction:CommandInteraction): Promise<void> {
-        await interaction.reply({content:"Fighting"});
+        const userID = interaction.user.id;
+
+        const db = await mongodb.db("test");
+        const userDB = await db.collection<Player>("Users").find({userID:userID}).toArray();
+
+        const userHealth = userDB[0].health;
+
+        const damage = Math.floor(Math.random()*10)+1;
+    
+        let newHealth;
+
+        if(damage >= userHealth){
+            newHealth = userHealth - userHealth;
+        }else{
+            newHealth = userHealth - damage;
+        }
+
+        if(userHealth <= 0){
+            interaction.reply({content:"You can fight a monster since your health is zero"});
+        }
+
+        //@ts-ignore
+        const updateHealth = await db.collection<Player>("Users").updateOne({userID:userID},{$set:{health:newHealth}}); 
+
+        await interaction.reply({content:`You kill a zombie and lost ${damage} health`});
     }
 
 }
