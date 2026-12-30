@@ -31,7 +31,7 @@ export default class FightCommand implements Command{
         let newHealth;
 
         if(userHealth == 0){
-            await interaction.reply({content:"You can fight a monster since your health is zero"});
+            await interaction.reply({content:"You can't fight a monster since your health is zero"});
             return;
         }
 
@@ -40,8 +40,6 @@ export default class FightCommand implements Command{
         }else{
             newHealth = userHealth - damage;
         }
-
-        console.log(newHealth);
         
         await db.collection<Player>("Users").updateOne({userID:userID},{$set:{health:newHealth}}); 
 
